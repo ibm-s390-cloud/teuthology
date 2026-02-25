@@ -486,7 +486,7 @@ class GitbuilderProject(object):
         """
         Initializes the class from a teuthology job config
         """
-        self.arch = self.job_config.get('arch', 'x86_64')
+        self.arch = self.job_config.get('arch', 's390x')
         self.os_type = self.job_config.get("os_type")
         self.flavor = self.job_config.get("flavor")
         self.codename = self.job_config.get("codename")
@@ -699,21 +699,24 @@ class GitbuilderProject(object):
                 for n, v in zip(names, vars):
                     log.info('%s: %s' % (n, v))
 
-        if ref:
-            warn('ref')
-            return dict(ref=ref)
-        elif tag:
-            warn('tag')
-            return dict(tag=tag)
-        elif branch:
-            warn('branch')
-            return dict(branch=branch)
-        elif sha1:
-            warn('sha1')
-            return dict(sha1=sha1)
-        else:
-            log.warning("defaulting to main branch")
-            return dict(branch='main')
+        # if ref:
+        #     warn('ref')
+        #     return dict(ref=ref)
+        # elif tag:
+        #     warn('tag')
+        #     return dict(tag=tag)
+        # elif branch:
+        #     warn('branch')
+        #     return dict(branch=branch)
+        # elif sha1:
+        #     warn('sha1')
+        #     return dict(sha1=sha1)
+        # else:
+        #     log.warning("defaulting to main branch")
+        #     return dict(branch='main')
+
+        warn('sha1')
+        return dict(sha1=sha1)
 
     def _get_base_url(self):
         """
@@ -847,7 +850,7 @@ class GitbuilderProject(object):
 class ShamanProject(GitbuilderProject):
     def __init__(self, project, job_config, ctx=None, remote=None):
         super(ShamanProject, self).__init__(project, job_config, ctx, remote)
-        self.query_url = 'https://%s/api/' % config.shaman_host
+        self.query_url = 'http://%s/api/' % config.shaman_host
 
         # Force to use the "noarch" instead to build the uri.
         self.force_noarch = self.job_config.get("shaman", {}).get("force_noarch", False)
@@ -878,7 +881,7 @@ class ShamanProject(GitbuilderProject):
         req_obj = OrderedDict()
         req_obj['status'] = 'ready'
         req_obj['project'] = self.project
-        req_obj['flavor'] = flavor
+        req_obj['flavor'] = 'default'
         arch = "noarch" if self.force_noarch else self.arch
         req_obj['distros'] = '%s/%s' % (self.distro, arch)
         ref_name, ref_val = list(self._choose_reference().items())[0]

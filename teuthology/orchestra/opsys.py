@@ -90,12 +90,12 @@ DISTRO_CODENAME_MAP = {
 }
 
 DEFAULT_OS_VERSION = dict(
-    ubuntu="22.04",
+    ubuntu="24.04",
     fedora="25",
     centos="9.stream",
     opensuse="15.6",
     sle="15.2",
-    rhel="8.6",
+    rhel="9.6",
     rocky="9.7",
     alma="9.7",
     debian='8.0'
