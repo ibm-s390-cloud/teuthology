@@ -29,6 +29,7 @@ DISTRO_CODENAME_MAP = {
         "12": "bookworm",
     },
     "rhel": {
+        "10": "coughlan",
         "9": "plow",
         "8": "ootpa",
         "7": "maipo",
@@ -95,7 +96,7 @@ DEFAULT_OS_VERSION = dict(
     centos="9.stream",
     opensuse="15.6",
     sle="15.2",
-    rhel="9.6",
+    rhel="10.3",
     rocky="9.7",
     alma="9.7",
     debian='8.0'

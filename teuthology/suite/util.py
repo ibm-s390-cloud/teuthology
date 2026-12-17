@@ -127,7 +127,7 @@ def get_distro_defaults(distro, machine_type):
     arch = 's390x'
     if distro in (None, 'None', 'rhel'):
         distro = 'centos'
-        os_version = '9'
+        os_version = '10'
         machine_type == 'b3e06' # machine_type == 'm1306'
 
     try:
@@ -227,7 +227,7 @@ def get_branch_info(project, branch, project_owner='ceph'):
 
 @functools.lru_cache()
 def package_version_for_hash(hash, flavor='default', distro='rhel',
-                             distro_version='9.6', machine_type='b3e060'):
+                             distro_version='10.3', machine_type='b3e060'):
     """
     Does what it says on the tin. Uses gitbuilder repos.
 
