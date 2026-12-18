@@ -227,7 +227,7 @@ def get_branch_info(project, branch, project_owner='ceph'):
 
 @functools.lru_cache()
 def package_version_for_hash(hash, flavor='default', distro='rhel',
-                             distro_version='10.3', machine_type='b3e060'):
+                             distro_version='10.0', machine_type='b3e060'):
     """
     Does what it says on the tin. Uses gitbuilder repos.
 
